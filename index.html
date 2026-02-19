@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Cards App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 SAT Flash Cards</h1>
+            <div class="header-actions">
+                <button id="studyModeBtn" class="btn btn-success">▶️ Study Mode</button>
+                <button id="whatYouKnowBtn" class="btn btn-warning">📝 What You Know</button>
+                <button id="testModeBtn" class="btn btn-info">📋 Test Mode</button>
+                <button id="reloadDefaultsBtn" class="btn btn-secondary" title="Reset test results and reload default SAT words">🔄 Reset Test Results</button>
+                <button id="addCardBtn" class="btn btn-primary">+ Add Card</button>
+            </div>
+        </header>
+
+        <!-- Study Mode View -->
+        <div id="studyView" class="study-view hidden">
+            <div class="study-controls">
+                <button id="prevBtn" class="btn btn-secondary">← Previous</button>
+                <div class="study-progress">
+                    <span id="progressText">1 / 1</span>
+                </div>
+                <button id="nextBtn" class="btn btn-secondary">Next →</button>
+            </div>
+            <div id="studyCardContainer" class="study-card-container">
+                <!-- Study card will be shown here -->
+            </div>
+            <div class="study-actions">
+                <button id="exitStudyBtn" class="btn btn-secondary">Exit Study Mode</button>
+            </div>
+        </div>
+
+        <!-- What You Know Mode View -->
+        <div id="whatYouKnowView" class="test-view hidden">
+            <div class="test-controls">
+                <div class="test-progress">
+                    <span id="testProgressText">1 / 1</span>
+                    <div class="test-stats">
+                        <span class="stat-item known">✓ Known: <span id="knownCount">0</span></span>
+                        <span class="stat-item unknown">✗ Don't Know: <span id="unknownCount">0</span></span>
+                    </div>
+                </div>
+            </div>
+            <div id="testCardContainer" class="test-card-container">
+                <!-- Test card will be shown here -->
+            </div>
+            <div class="test-actions">
+                <button id="knowBtn" class="btn btn-success-large">✓ I Know This</button>
+                <button id="dontKnowBtn" class="btn btn-danger-large">✗ Don't Know</button>
+            </div>
+            <div class="test-navigation">
+                <button id="testPrevBtn" class="btn btn-secondary">← Previous</button>
+                <button id="testNextBtn" class="btn btn-secondary">Next →</button>
+            </div>
+            <div class="test-actions-bottom">
+                <button id="exitWhatYouKnowBtn" class="btn btn-secondary">Exit What You Know</button>
+                <button id="showResultsBtn" class="btn btn-primary">Show Results</button>
+            </div>
+        </div>
+
+        <!-- Test Mode View -->
+        <div id="testView" class="test-view hidden">
+            <div class="test-controls">
+                <div class="test-progress">
+                    <span id="testModeProgressText">Question 1 / 1</span>
+                    <div class="test-stats">
+                        <span class="stat-item correct">✓ Correct: <span id="correctCount">0</span></span>
+                        <span class="stat-item incorrect">✗ Incorrect: <span id="incorrectCount">0</span></span>
+                    </div>
+                </div>
+            </div>
+            <div id="testQuestionContainer" class="test-question-container">
+                <!-- Test question will be shown here -->
+            </div>
+            <div class="test-actions-bottom">
+                <button id="exitTestBtn" class="btn btn-secondary">Exit Test Mode</button>
+                <button id="showTestResultsBtn" class="btn btn-primary">Show Results</button>
+            </div>
+        </div>
+
+        <!-- Browse Mode View -->
+        <div id="browseView">
+            <div id="cardContainer" class="card-container">
+                <!-- Cards will be dynamically added here -->
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <p>No flash cards yet. Click "Add Card" to create your first card!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Card Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Card</h2>
+            <form id="cardForm">
+                <div class="form-group">
+                    <label for="frontText">Front (Question)</label>
+                    <textarea id="frontText" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="backText">Back (Answer)</label>
+                    <textarea id="backText" rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Test Results Modal -->
+    <div id="resultsModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="close" id="closeResultsBtn">&times;</span>
+            <div id="resultsContent">
+                <!-- Results will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
